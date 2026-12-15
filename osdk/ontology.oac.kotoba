@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4120
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.secretarialpracticeisco4120.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4120")
+  (:iri-base "https://itonami.cloud/ns/secretarial-practice-isco-4120#")
+
+  (class :secretarial-practice-isco-4120/CorrespondenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:secretarial-practice-isco-4120/DomainGovernedArtifact])
+    (:primary-key :secretarial-practice-isco-4120/entityId)
+    (:required [:secretarial-practice-isco-4120/entityId :secretarial-practice-isco-4120/subjectLine :secretarial-practice-isco-4120/originatingChannel :secretarial-practice-isco-4120/receivedAt :secretarial-practice-isco-4120/confidentialityLevel :secretarial-practice-isco-4120/isArchived])
+    (:invariant "The Secretarial Governor never dispatches hardware directly; it only gates actions proposed by the actor. Actions classified as :high or :sa")
+    (:meaning "governor"))
+
+  (class :secretarial-practice-isco-4120/FilingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:secretarial-practice-isco-4120/DomainGovernedArtifact])
+    (:primary-key :secretarial-practice-isco-4120/entityId)
+    (:required [:secretarial-practice-isco-4120/entityId :secretarial-practice-isco-4120/taskCategory :secretarial-practice-isco-4120/priorityRank :secretarial-practice-isco-4120/estimatedDurationMinutes :secretarial-practice-isco-4120/isCompleted :secretarial-practice-isco-4120/assignedRobotId])
+    (:invariant "The robot performs physical domain work (filing, mail sorting, meeting-room preparation) but never initiates governance decisions. All robot")
+    (:meaning "actor"))
+
+  (class :secretarial-practice-isco-4120/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:secretarial-practice-isco-4120/DomainGovernedArtifact])
+    (:primary-key :secretarial-practice-isco-4120/entityId)
+    (:required [:secretarial-practice-isco-4120/entityId :secretarial-practice-isco-4120/gateLevel :secretarial-practice-isco-4120/requiresHumanSignOff :secretarial-practice-isco-4120/lastEvaluatedAt :secretarial-practice-isco-4120/evaluationOutcome :secretarial-practice-isco-4120/auditTrailCount])
+    (:invariant "Correspondence records owned by the practice are never deleted or modified after archival. The practice retains its own correspondence and s")
+    (:meaning "invariant"))
+
+  (class :secretarial-practice-isco-4120/PracticeSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:secretarial-practice-isco-4120/DomainGovernedArtifact])
+    (:primary-key :secretarial-practice-isco-4120/entityId)
+    (:required [:secretarial-practice-isco-4120/entityId :secretarial-practice-isco-4120/scheduleType :secretarial-practice-isco-4120/scheduledStart :secretarial-practice-isco-4120/scheduledEnd :secretarial-practice-isco-4120/attendeeCount :secretarial-practice-isco-4120/isRobotManaged])
+    (:invariant "Every audit ledger entry is append-only and cryptographically hashed. No entry may be modified or removed after creation, ensuring a tamper-")
+    (:meaning "invariant"))
+
+  (class :secretarial-practice-isco-4120/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:secretarial-practice-isco-4120/DomainGovernedArtifact])
+    (:primary-key :secretarial-practice-isco-4120/entityId)
+    (:required [:secretarial-practice-isco-4120/entityId :secretarial-practice-isco-4120/actionType :secretarial-practice-isco-4120/actorIdentity :secretarial-practice-isco-4120/occurredAt :secretarial-practice-isco-4120/outcomeStatus :secretarial-practice-isco-4120/evidenceHash])
+    (:invariant "The practice identity is bound to ISCO-08 4120 and the AGPL-3.0-or-later license. All objectTypes and linkTypes in this ontology operate wit")
+    (:meaning "invariant"))
+
+  (class :secretarial-practice-isco-4120/PracticeIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:secretarial-practice-isco-4120/DomainGovernedArtifact])
+    (:primary-key :secretarial-practice-isco-4120/entityId)
+    (:required [:secretarial-practice-isco-4120/entityId :secretarial-practice-isco-4120/iscoCode :secretarial-practice-isco-4120/practiceName :secretarial-practice-isco-4120/licenseType :secretarial-practice-isco-4120/governorProfileId :secretarial-practice-isco-4120/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The identity record for the independent secretarial practice, including operator credentials, governance profile and ISCO-08 4120 classification."))
+
+  (relation :secretarial-practice-isco-4120/correspondenceFilingTask
+    (:from :secretarial-practice-isco-4120/CorrespondenceRecord)
+    (:to :secretarial-practice-isco-4120/FilingTask)
+    (:foreign-key :secretarial-practice-isco-4120/entityId))
+
+  (relation :secretarial-practice-isco-4120/filingTaskGovernorGate
+    (:from :secretarial-practice-isco-4120/FilingTask)
+    (:to :secretarial-practice-isco-4120/GovernorGate)
+    (:foreign-key :secretarial-practice-isco-4120/entityId))
+
+  (relation :secretarial-practice-isco-4120/governorGateAuditEntry
+    (:from :secretarial-practice-isco-4120/GovernorGate)
+    (:to :secretarial-practice-isco-4120/AuditLedgerEntry)
+    (:foreign-key :secretarial-practice-isco-4120/entityId))
+
+  (relation :secretarial-practice-isco-4120/practiceIdentitySchedule
+    (:from :secretarial-practice-isco-4120/PracticeIdentity)
+    (:to :secretarial-practice-isco-4120/PracticeSchedule)
+    (:foreign-key :secretarial-practice-isco-4120/entityId))
+
+  (relation :secretarial-practice-isco-4120/practiceIdentityCorrespondence
+    (:from :secretarial-practice-isco-4120/PracticeIdentity)
+    (:to :secretarial-practice-isco-4120/CorrespondenceRecord)
+    (:foreign-key :secretarial-practice-isco-4120/entityId))
+
+  (action :secretarial-practice-isco-4120/propose-filing-task
+    (:target :secretarial-practice-isco-4120/FilingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "The document-handling robot proposes a new filing task for mail sorting, physical filing or meeting-room preparation. The task enters a pending state until the Governor Gate evalua"))
+
+  (action :secretarial-practice-isco-4120/approve-governor-gate
+    (:target :secretarial-practice-isco-4120/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "A human operator approves a high-risk or safety-critical action that has been flagged by the Secretarial Governor, recording the approval in the audit ledger."))
+
+  (action :secretarial-practice-isco-4120/archive-correspondence
+    (:target :secretarial-practice-isco-4120/CorrespondenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves a correspondence record to long-term archival storage after all associated filing tasks have been completed and the governor gate has been cleared."))
+
+  (action :secretarial-practice-isco-4120/schedule-practice-event
+    (:target :secretarial-practice-isco-4120/PracticeSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new appointment, meeting or recurring operational window in the practice schedule, optionally triggering robot-managed meeting-room preparation."))
+
+  (action :secretarial-practice-isco-4120/record-audit-entry
+    (:target :secretarial-practice-isco-4120/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing a governance decision, action execution or state transition, with cryptographic evidence hashing."))
+
+)
