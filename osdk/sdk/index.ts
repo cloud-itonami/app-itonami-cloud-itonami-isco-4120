@@ -1,22 +1,16 @@
-export {
-  approveGovernorGate,
-  archiveCorrespondence,
-  proposeFilingTask,
-  recordAuditEntry,
-  schedulePracticeEvent,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CorrespondenceRecord,
-  FilingTask,
-  GovernorGate,
-  PracticeIdentity,
-  PracticeSchedule,
+  RepositoryAnchor,
+  Isco4120ConceptNode,
+  Isco4120CrosswalkEdge,
+  Isco4120Receipt,
+  Isco4120SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
